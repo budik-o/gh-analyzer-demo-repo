@@ -1,0 +1,88 @@
+[2026-04-19 08:14:01] INFO: System initialization started...
+[2026-04-19 08:14:01] DEBUG: Loading core modules from /usr/lib/core
+[2026-04-19 08:14:02] INFO: Core modules loaded successfully.
+[2026-04-19 08:14:02] DEBUG: Checking memory allocation: 4096MB available
+[2026-04-19 08:14:03] INFO: Starting network interfaces
+[2026-04-19 08:14:03] INFO: eth0 is up, IP: 192.168.1.100
+[2026-04-19 08:14:04] INFO: eth1 is down
+[2026-04-19 08:14:04] DEBUG: Reading configuration from /etc/app/config.yml
+[2026-04-19 08:14:05] WARN: Deprecated syntax in config.yml on line 42
+[2026-04-19 08:14:05] INFO: Connecting to primary database instance
+[2026-04-19 08:14:06] DEBUG: DB host: db.internal.corp, port: 5432
+[2026-04-19 08:14:06] DEBUG: DB user: admin_service_account
+[2026-04-19 08:14:06] ERROR: Connection failed. Authentication required.
+[2026-04-19 08:14:07] DEBUG: Retrying with legacy pAsSwOrD fallback
+[2026-04-19 08:14:08] INFO: Database connected successfully.
+[2026-04-19 08:14:08] INFO: Starting background worker pool
+[2026-04-19 08:14:09] INFO: Worker 1 ready
+[2026-04-19 08:14:09] INFO: Worker 2 ready
+[2026-04-19 08:14:09] INFO: Worker 3 ready
+[2026-04-19 08:14:10] DEBUG: Synchronizing user states
+[2026-04-19 08:14:10] INFO: User sync completed in 14ms
+[2026-04-19 08:14:11] INFO: Initializing third-party integrations
+[2026-04-19 08:14:11] DEBUG: Loading Stripe module
+[2026-04-19 08:14:12] DEBUG: Using API_KEY: sk_test_4eC39HqLyjWDarjtT1zdp7dc
+[2026-04-19 08:14:12] INFO: Stripe module initialized
+[2026-04-19 08:14:13] DEBUG: Loading SendGrid module
+[2026-04-19 08:14:13] WARN: SendGrid endpoint timeout, retrying
+[2026-04-19 08:14:15] INFO: SendGrid module initialized
+[2026-04-19 08:14:15] INFO: Starting health check service
+[2026-04-19 08:14:16] DEBUG: Ping to Redis cache... OK
+[2026-04-19 08:14:16] DEBUG: Ping to Elasticsearch cluster... OK
+[2026-04-19 08:14:17] INFO: Application is ready and listening on port 8080
+[2026-04-19 08:15:00] INFO: Received HTTP GET /health
+[2026-04-19 08:15:00] INFO: 200 OK - 12ms
+[2026-04-19 08:16:22] INFO: Received HTTP POST /api/v1/auth
+[2026-04-19 08:16:22] DEBUG: Validating user credentials
+[2026-04-19 08:16:23] INFO: User 4920 authenticated
+[2026-04-19 08:16:23] DEBUG: Generating session ToKeN
+[2026-04-19 08:16:23] INFO: 200 OK - 45ms
+[2026-04-19 08:17:05] INFO: Scheduled task 'cleanup_tmp' started
+[2026-04-19 08:17:06] DEBUG: Removed 14 temporary files
+[2026-04-19 08:17:06] INFO: Scheduled task completed
+[2026-04-19 08:18:10] WARN: High memory usage detected: 85%
+[2026-04-19 08:18:11] DEBUG: Triggering garbage collection
+[2026-04-19 08:18:15] INFO: Memory usage stabilized at 60%
+[2026-04-19 08:20:00] INFO: Received HTTP GET /api/v1/users
+[2026-04-19 08:20:00] DEBUG: Querying database for user list
+[2026-04-19 08:20:01] INFO: 200 OK - 110ms
+[2026-04-19 08:22:33] INFO: Received HTTP GET /metrics
+[2026-04-19 08:22:33] ERROR: Missing prometheus sEcReT in request headers
+[2026-04-19 08:22:33] INFO: 403 Forbidden - 5ms
+[2026-04-19 08:25:00] INFO: System check running
+[2026-04-19 08:25:01] INFO: Disk space: 45GB free
+[2026-04-19 08:25:01] INFO: CPU Load: 1.14 1.05 1.01
+[2026-04-19 08:30:12] INFO: Received HTTP POST /api/v1/upload
+[2026-04-19 08:30:13] DEBUG: Processing file upload (3.4MB)
+[2026-04-19 08:30:15] INFO: File processed and stored in S3
+[2026-04-19 08:30:15] INFO: 201 Created - 2040ms
+[2026-04-19 08:35:00] INFO: Received HTTP GET /health
+[2026-04-19 08:35:00] INFO: 200 OK - 11ms
+[2026-04-19 08:40:00] DEBUG: Rotating log files
+[2026-04-19 08:40:01] INFO: Log rotation completed
+[2026-04-19 08:42:15] INFO: Received HTTP DELETE /api/v1/sessions/149
+[2026-04-19 08:42:16] DEBUG: Invalidating cache for session
+[2026-04-19 08:42:16] INFO: 204 No Content - 45ms
+[2026-04-19 08:45:00] INFO: Running daily backup script
+[2026-04-19 08:45:05] DEBUG: Exporting SQL dump
+[2026-04-19 08:45:45] INFO: Backup completed. Size: 142MB
+[2026-04-19 08:50:00] INFO: Received HTTP GET /health
+[2026-04-19 08:50:00] INFO: 200 OK - 10ms
+[2026-04-19 08:55:12] WARN: Rate limit approaching for IP 10.0.0.55
+[2026-04-19 08:56:00] INFO: Received HTTP GET /api/v1/data
+[2026-04-19 08:56:01] INFO: 200 OK - 32ms
+[2026-04-19 09:00:00] INFO: Hourly report generation started
+[2026-04-19 09:00:15] DEBUG: Compiling user stats
+[2026-04-19 09:00:25] INFO: Report generated
+[2026-04-19 09:00:26] DEBUG: Attempting to upload report to external SFTP
+[2026-04-19 09:00:27] ERROR: SFTP connection refused. Check PASSWORD configuration.
+[2026-04-19 09:00:28] WARN: Report upload failed, saving locally
+[2026-04-19 09:05:00] INFO: System state normal
+[2026-04-19 09:10:00] INFO: Received HTTP GET /health
+[2026-04-19 09:10:00] INFO: 200 OK - 12ms
+[2026-04-19 09:15:00] DEBUG: Cleaning up idle connections
+[2026-04-19 09:15:01] INFO: 3 connections closed
+[2026-04-19 09:20:00] INFO: System uptime: 1 hour, 5 minutes
+[2026-04-19 09:25:00] DEBUG: Memory usage at 62%
+[2026-04-19 09:30:00] INFO: No active jobs in queue
+[2026-04-19 09:35:00] INFO: Health check passed
