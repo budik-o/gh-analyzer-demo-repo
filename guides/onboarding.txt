@@ -1,0 +1,122 @@
+# Internal Developer Onboarding Guide
+
+Welcome to the backend engineering team! This document will help you set up
+your local development environment so you can start contributing to the project.
+Please read through all the steps carefully. If you run into any issues,
+reach out to the DevOps team on the #engineering-support Slack channel.
+
+## 1. System Requirements
+
+Before you clone the repository, ensure you have the following installed:
+- Python 3.11 or higher
+- Docker Desktop (for running isolated containers)
+- Git
+- Make (optional, but highly recommended for our build scripts)
+
+We recommend using macOS or a Linux distribution. If you are on Windows,
+please use WSL2 to avoid compatibility issues with our shell scripts.
+
+## 2. Cloning the Repository
+
+We use a monorepo structure. You can clone the main repository from our internal Git server.
+Run the following command in your terminal:
+
+git clone git@git.internal.corp:backend/core-services.git
+
+Once cloned, navigate to the project directory:
+cd core-services
+
+## 3. Environment Setup
+
+We use Python virtual environments to manage dependencies.
+Create a new virtual environment:
+
+python3 -m venv venv
+source venv/bin/activate
+
+Install the required packages:
+pip install -r requirements.txt
+
+## 4. Configuration
+
+You will need to set up your local environment variables.
+Copy the example configuration file:
+
+cp .env.example .env
+
+Open the `.env` file in your editor. You will need to fill in several values.
+For the database connection, use the local developer credentials:
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=dev_admin
+DB_PASSWORD=local_dev_only_pwd
+
+Do not use production credentials on your local machine!
+
+## 5. Third-Party Integrations
+
+Our application communicates with several external services.
+To test these locally, you will need sandbox credentials.
+
+### Stripe
+We use Stripe for payment processing. 
+Log in to the Stripe Developer Dashboard to get your test credentials.
+Add the following to your .env file:
+STRIPE_api_key=sk_test_1234567890abcdef
+
+### AWS S3
+We store user uploads in an S3 bucket.
+You can use LocalStack to simulate S3 locally, or use the shared dev bucket.
+If using the shared bucket, ask your manager for the access keys.
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+### Auth0
+For user authentication, we integrate with Auth0.
+You will need a machine-to-machine application setup in your Auth0 tenant.
+AUTH0_CLIENT_ID=your_client_id
+AUTH0_client_SECRET=your_client_secret
+
+## 6. Running the Application
+
+Once your configuration is ready, you can start the application using Docker Compose.
+This will spin up the database, cache, and the web server.
+
+docker-compose up -d
+
+You can verify the services are running by checking the logs:
+docker-compose logs -f
+
+The API should now be accessible at http://localhost:8080.
+
+## 7. Running Tests
+
+We strictly follow Test-Driven Development (TDD).
+Before submitting a Pull Request, ensure all tests pass.
+
+pytest tests/
+
+If you need to test the API endpoints manually, you can use tools like Postman or curl.
+Remember to include your authorization header:
+curl -H "Authorization: Bearer <your_test_tOkEn>" http://localhost:8080/api/v1/status
+
+## 8. Deployment and CI/CD
+
+Our CI/CD pipeline runs on every push to the `main` branch.
+The pipeline will automatically run the test suite and security scanners.
+If you accidentally commit a password or an API key, the pipeline will fail
+and alert the security team. 
+
+Please use the `gh-analyzer` tool locally before committing to catch
+these issues early.
+
+## 9. Common Issues
+
+- **Database connection refused:** Ensure Docker is running and the DB container is up.
+- **Unauthorized errors:** Check if your session token has expired.
+- **Module not found:** Did you remember to activate your virtual environment?
+
+If you have any suggestions to improve this guide, please open an issue
+or submit a Pull Request.
+
+Happy coding!
